@@ -10,6 +10,12 @@ The format is simple:
 4. **Result** — one verified time or money saving
 5. **Soft CTA** — comment keyword, profile link, or try it yourself
 
+## Demo
+
+[![AI UGC demo preview](assets/demo-preview.gif)](assets/demo.mp4)
+
+30-second AI-generated presenter demo. Click the preview to open the MP4.
+
 ## What is inside
 
 - `index.html` — a no-build prompt generator you can open in a browser

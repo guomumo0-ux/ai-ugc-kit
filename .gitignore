@@ -8,3 +8,4 @@ client-assets/
 *.wav
 *.mp3
 .DS_Store
+!assets/demo.mp4
