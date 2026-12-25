@@ -1,0 +1,10 @@
+.env
+*.env
+face-refs/
+private/
+client-assets/
+*.mp4
+*.mov
+*.wav
+*.mp3
+.DS_Store

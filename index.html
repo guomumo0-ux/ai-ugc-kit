@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI UGC Kit — Prompt Generator</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; background: #fff8ec; color: #1f2937; }
+    main { max-width: 880px; margin: 0 auto; padding: 28px 18px 48px; }
+    h1 { font-size: 34px; margin: 0 0 8px; }
+    p { line-height: 1.55; }
+    label { display: block; font-weight: 650; margin: 16px 0 6px; }
+    input, textarea, select { width: 100%; box-sizing: border-box; padding: 11px 12px; border: 1px solid #d6c7aa; border-radius: 10px; background: white; font: inherit; }
+    textarea { min-height: 92px; resize: vertical; }
+    button { margin: 18px 10px 0 0; padding: 11px 16px; border: 0; border-radius: 999px; background: #111827; color: white; font-weight: 700; cursor: pointer; }
+    pre { white-space: pre-wrap; background: #111827; color: #f9fafb; padding: 16px; border-radius: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+    .note { background: white; border: 1px solid #eadfc8; border-radius: 14px; padding: 14px 16px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>AI UGC Kit</h1>
+  <p>Generate a script prompt and a realistic phone-UGC video prompt for an AI tool, app, or small-business product.</p>
+  <div class="note">Use only verified product facts. Use reference photos and voices you own or have written permission to use. Label AI-generated presenters where required.</div>
+
+  <label for="product">Product / feature</label>
+  <input id="product" value="AI inbox assistant">
+  <label for="audience">Audience</label>
+  <input id="audience" value="online sellers">
+  <label for="pain">Pain point</label>
+  <textarea id="pain">Customer inquiries arrive overnight and slow replies lose orders.</textarea>
+  <label for="proof">Verified proof / money or time ledger</label>
+  <textarea id="proof">The email becomes a task and a draft reply is ready in the morning. The human reviews and taps send.</textarea>
+  <label for="scene">Scene</label>
+  <select id="scene">
+    <option>home desk with a laptop and warm lamp behind her, light grey casual sweatshirt</option>
+    <option>bedroom edge with soft window light, casual T-shirt</option>
+    <option>kitchen counter in morning light, coffee cup nearby</option>
+    <option>parked car driver seat, natural window light, everyday commute outfit</option>
+    <option>cafe window seat, softly blurred cafe background, knit top</option>
+    <option>office desk with monitor and plant behind her, smart casual outfit</option>
+  </select>
+  <label for="script">Final spoken script</label>
+  <textarea id="script">Okay so I stopped checking my inbox at midnight. A customer inquiry comes in at 2am, it becomes a task, and the draft reply is already written when I wake up. I just tap send. If you sell online and reply late, you're losing orders to whoever answered first.</textarea>
+
+  <button id="generate" type="button">Generate prompts</button>
+  <button id="copyScript" type="button">Copy script prompt</button>
+  <button id="copyVideo" type="button">Copy video prompt</button>
+
+  <h2>Script prompt</h2>
+  <pre id="scriptOut"></pre>
+  <h2>Video prompt</h2>
+  <pre id="videoOut"></pre>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+function build() {
+  const product = $('product').value.trim();
+  const audience = $('audience').value.trim();
+  const pain = $('pain').value.trim();
+  const proof = $('proof').value.trim();
+  const scene = $('scene').value;
+  const script = $('script').value.trim();
+  $('scriptOut').textContent = `Write a 20-30 second English UGC script for ${product}. Audience: ${audience}.\nPain point: ${pain}\nVerified proof only: ${proof}\nStructure: 2-second hook with a number or contrast -> problem -> what I tested -> result -> soft CTA.\nUse contractions and sound like a friend sharing a discovery, not an ad announcer. Maximum 70 words. Give me 3 hook options first.\nLand on money or time saved. Do not invent features, orders, income, or personal experience.`;
+  $('videoOut').textContent = `Create a 30-second vertical 9:16 AI UGC selfie video using the uploaded reference photos I own or have permission to use. Keep the same person, face shape, facial proportions, eye spacing, nose, lips, jawline, skin tone, and brow shape from the references. Camera-ready but real: clear skin, light makeup, healthy colour, mild beautification, real skin texture. No face swap, enlarged eyes, face slimming, influencer face, or plastic skin.\n\nReal phone UGC look: unedited vertical iPhone front-camera selfie, one continuous handheld take, no cuts, front wide-angle, window highlights slightly overexposed, face auto-brightening while moving, slight digital noise, autofocus hunting, natural handheld shake, motion blur, no stabilisation, no cinematic colour grade.\nScene: ${scene}.\nAudio: phone microphone plus real room ambience, no music. Voice direction: relaxed, slightly excited, short pauses, like sharing a discovery with a friend. No announcer voice.\nAction: speak to camera with small natural nods and blinks. Slight handheld movement, no cuts.\n\nSpoken script with lip sync:\n"${script}"\n\nAvoid: face changes, distorted features, plastic skin, wrong fingers, subtitles, logos, watermarks, camera rotation, whip pans, zoom pumping.`;
+}
+$('generate').addEventListener('click', build);
+$('copyScript').addEventListener('click', () => navigator.clipboard.writeText($('scriptOut').textContent));
+$('copyVideo').addEventListener('click', () => navigator.clipboard.writeText($('videoOut').textContent));
+build();
+</script>
+</body>
+</html>
