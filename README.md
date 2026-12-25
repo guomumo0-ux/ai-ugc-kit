@@ -14,7 +14,7 @@ The format is simple:
 
 [![AI UGC demo preview](assets/demo-preview.gif)](assets/demo.mp4)
 
-30-second AI-generated presenter demo. Click the preview to open the MP4.
+30-second fully AI-generated demo video — presenter, voice, and scene are AI-generated. Click the preview to open the MP4.
 
 ## What is inside
 
